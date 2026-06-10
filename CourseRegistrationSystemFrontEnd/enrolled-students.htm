@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table align="center" border="1" background-color="black">
+        <tr align ="center">
+            <th width="100">Name</th>
+            <th width="200">Email-Id</th>
+            <th width="150">Course Name</th>
+    
+        </tr>
+        <tbody align="center" id="enrolltable">
+
+        </tbody>
+
+
+    </table>
+    <script>
+window.onload = function () {
+    showEnrolledStudents();
+}
+
+function showEnrolledStudents() {
+    fetch("http://localhost:8080/courses/enrolled")
+        .then(response => response.json())
+        .then(data => {
+            let table = document.getElementById("enrolltable");
+
+            data.forEach(student => {
+                let row = `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.emailId}</td>
+                        <td>${student.courseName}</td>
+                        <td>--</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        })
+        .catch(error => console.log(error));
+}
+</script>
+    
+    
+</body>
+</html>
